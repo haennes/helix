@@ -4175,13 +4175,13 @@ pub mod insert {
         let (view, doc) = current_ref!(cx.editor);
         let text = doc.text();
         let selection = doc.selection(view.id);
-
         let loader: &helix_core::syntax::Loader = &cx.editor.syn_loader.load();
         let auto_pairs = doc.auto_pairs(cx.editor, loader, view);
+        let auto_pairs_overtype = cx.editor.config().auto_pairs_overtype;
 
         let transaction = auto_pairs
             .as_ref()
-            .and_then(|ap| auto_pairs::hook(text, selection, c, ap))
+            .and_then(|ap| auto_pairs::hook(text, selection, c, ap, auto_pairs_overtype))
             .or_else(|| insert(text, selection, c));
 
         let (view, doc) = current!(cx.editor);
